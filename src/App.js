@@ -1,20 +1,32 @@
-import Navbar from "./components/Navbar/navbar";
-import Intro from './components/Intro/intro';
-import Skills from "./components/Skills/skills";
-import Works from "./components/Works/works";
-import Contact from "./components/Contact/contact";
-import Footer from "./components/Footer/footer";
-function App() {
-  return (
-    <div className="App">
-    <Navbar/>
-    <Intro/>
-    <Skills/>
-    <Works/>
-    <Contact/>
-    <Footer/>
-    </div>
-  );
-}
+import React from 'react';
+import './App.css';
+import portrait from './assets/aman-gupta.webp';
 
+const resume = 'https://drive.google.com/file/d/1RhQT3BCiUaVk3GdajeMq3N2URNaolFDR/view?usp=drivesdk';
+const profiles = [
+  ['GitHub', 'https://github.com/project-code1cr'],
+  ['LeetCode', 'https://leetcode.com/u/amangupta125er/'],
+  ['Codeforces', 'https://codeforces.com/profile/amangupta125'],
+  ['CodeChef', 'https://www.codechef.com/users/aman_gupta_24'],
+];
+const projects = [
+  { num: '01', type: 'FULL-STACK APPLICATION', title: 'Quick Chat', description: 'A full-stack chat application built to connect people through a clean, accessible interface.', tags: ['Full stack', 'Web app'], link: 'https://quick-chat-full-stack-six.vercel.app/' },
+  { num: '02', type: 'INTERACTIVE WEB APPLICATION', title: 'Sorting Visualizer', description: 'An interactive way to explore sorting algorithms and see how they work step by step.', tags: ['Algorithms', 'Visualization'], link: 'https://project-code1cr.github.io/Sorting-Visualizer-Application/' },
+  { num: '03', type: 'WEB APPLICATION', title: 'Currency Converter', description: 'A simple tool for converting between currencies through a straightforward interface.', tags: ['JavaScript', 'Web app'], link: 'https://project-code1cr.github.io/Currency-Converter-WebSite/' },
+];
+const External = ({ href, children, className }) => <a className={className} href={href} target="_blank" rel="noreferrer">{children} <span aria-hidden="true">↗</span></a>;
+function App() {
+  return <div className="site" id="top">
+    <a className="skip" href="#main">Skip to content</a>
+    <header className="header"><nav className="nav wrap" aria-label="Main navigation"><a className="brand" href="#top"><span className="brand-mark">A<span>.</span></span><span>AMAN GUPTA<small>DEVELOPER PORTFOLIO</small></span></a><div className="nav-links"><a href="#about">About</a><a href="#work">Projects</a><a href="#skills">Skills</a><a className="nav-contact" href="#contact">Let's connect <span>↗</span></a></div></nav></header>
+    <main id="main">
+      <section className="hero wrap" aria-labelledby="hero-title"><div className="hero-copy"><div className="eyebrow"><span className="dot"/> SOFTWARE DEVELOPER · NIT PATNA</div><h1 id="hero-title">Building things<br/><em>for the web.</em></h1><p className="hero-lead">Hi, I'm Aman Gupta. I enjoy turning ideas into useful digital experiences and solving problems along the way.</p><div className="hero-actions"><a className="button primary" href="#work">Explore my work <span>↘</span></a><External className="button secondary" href={resume}>View résumé</External></div><div className="hero-bottom"><span>BASED IN INDIA</span><span>OPEN TO OPPORTUNITIES</span></div></div><div className="hero-visual"><div className="orb orb-one"/><div className="orb orb-two"/><div className="visual-card"><div className="visual-top"><span>AG / PORTFOLIO</span><span>✳</span></div><img className="portrait" src={portrait} alt="Aman Gupta" /><div className="visual-bottom"><span>THOUGHTFUL CODE.<br/>REAL-WORLD IDEAS.</span><span>01 / 03</span></div></div><div className="floating-note"><span>✳</span><div>ALWAYS LEARNING<small>One project at a time.</small></div></div></div></section>
+      <div className="ticker"><div className="wrap ticker-inner"><span>CREATIVE DEVELOPMENT</span><b>✳</b><span>PROBLEM SOLVING</span><b>✳</b><span>BUILDING FOR THE WEB</span><b>✳</b><span>ALWAYS LEARNING</span></div></div>
+      <section className="section wrap about" id="about"><div className="section-label"><span>01 / ABOUT</span><span>THE PERSON BEHIND THE CODE</span></div><div className="about-grid"><div><p className="kicker">A LITTLE ABOUT ME</p><h2>Curious by nature.<br/><em>Developer by choice.</em></h2></div><div className="about-copy"><p>I'm an Electronics and Communication Engineering student at NIT Patna with a strong interest in software development and competitive programming.</p><p>I like building practical web applications, learning how things work, and improving my problem-solving skills through consistent practice.</p><a className="text-link" href="#contact">More about working together <span>↗</span></a></div></div></section>
+      <section className="section work-section" id="work"><div className="wrap"><div className="section-label"><span>02 / SELECTED WORK</span><span>IDEAS BROUGHT TO LIFE</span></div><div className="section-heading"><div><p className="kicker">A FEW THINGS I'VE BUILT</p><h2>Selected <em>projects.</em></h2></div><External className="text-link" href="https://github.com/project-code1cr">More on GitHub</External></div><div className="project-grid">{projects.map(p=><article className="project" key={p.num}><div className="project-art"><div className="art-top"><span>{p.type}</span><span>↗</span></div><div className="art-name">{p.title}<span>.</span></div><div className="art-bottom"><span>PROJECT / {p.num}</span><span>DESIGN & DEVELOPMENT</span></div></div><div className="project-info"><div className="project-title"><h3>{p.title}</h3><span>{p.num}</span></div><p>{p.description}</p><div className="project-footer"><div className="tags">{p.tags.map(t=><span key={t}>{t}</span>)}</div><External href={p.link} className="project-link">View project</External></div></div></article>)}</div></div></section>
+      <section className="section wrap" id="skills"><div className="section-label"><span>03 / TOOLKIT</span><span>HOW I LIKE TO BUILD</span></div><div className="skills-grid"><div><p className="kicker">ALWAYS LEARNING</p><h2>A toolkit built<br/><em>on curiosity.</em></h2><p className="muted">From building interfaces to working through data structures, I enjoy learning by doing.</p></div><div className="skill-list"><div><span>01</span><h3>Web development</h3><p>React · JavaScript · HTML · CSS</p></div><div><span>02</span><h3>Backend & data</h3><p>Node.js · Express · MongoDB</p></div><div><span>03</span><h3>Problem solving</h3><p>C++ · Data structures · Algorithms</p></div></div></div><div className="profiles"><span>FIND ME ON</span>{profiles.map(([name,url])=><External href={url} key={name}>{name}</External>)}</div></section>
+      <section className="contact-section" id="contact"><div className="wrap contact-inner"><div><p className="kicker">HAVE AN OPPORTUNITY IN MIND?</p><h2>Let's make<br/><em>something happen.</em></h2><p>I'm always interested in learning, building, and connecting with people in tech.</p></div><div className="contact-actions"><External className="button light" href="https://github.com/project-code1cr">Connect on GitHub</External><External className="button outline-light" href={resume}>View my résumé</External></div></div></section>
+    </main><footer className="footer wrap"><a className="footer-brand" href="#top">Aman Gupta<span>.</span></a><p>Designed with curiosity. Built with code.</p><a href="#top">BACK TO TOP ↑</a></footer>
+  </div>;
+}
 export default App;
